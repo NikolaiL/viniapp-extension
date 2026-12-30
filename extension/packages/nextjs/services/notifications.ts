@@ -17,7 +17,7 @@ export interface NotificationResult {
 
 /**
  * Send a notification directly to ViniApp backend (server-side only).
- * Uses CDP_PROXY_KEY auth — only callable from API routes, never from client code.
+ * Uses VINIAPP_API_KEY auth — only callable from API routes, never from client code.
  * Fire-and-forget: call with .catch(console.error) so notifications never block primary actions.
  *
  * Usage:
@@ -25,7 +25,7 @@ export interface NotificationResult {
  *   sendNotificationDirect({ fid: 12345, title: "Your Move!", body: "Opponent played e4", eventType: "game_move" }).catch(console.error);
  */
 export async function sendNotificationDirect(params: SendNotificationParams): Promise<NotificationResult> {
-  const cdpKey = process.env.CDP_PROXY_KEY;
+  const cdpKey = (process.env.VINIAPP_API_KEY || process.env.CDP_PROXY_KEY);
   const backendUrl = process.env.VINIAPP_BACKEND;
 
   if (!cdpKey || !backendUrl) {

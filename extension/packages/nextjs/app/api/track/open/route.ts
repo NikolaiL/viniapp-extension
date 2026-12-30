@@ -30,7 +30,7 @@ function trustedDomain(backendUrl: string): string {
 }
 
 export const POST = withErrorReporting("/api/track/open", async (request: NextRequest) => {
-  const cdpKey = process.env.CDP_PROXY_KEY;
+  const cdpKey = (process.env.VINIAPP_API_KEY || process.env.CDP_PROXY_KEY);
   const backendUrl = process.env.VINIAPP_BACKEND;
 
   if (!cdpKey || !backendUrl) {

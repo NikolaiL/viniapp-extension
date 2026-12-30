@@ -30,7 +30,7 @@ function extractSqlstate(err: unknown): string | undefined {
 
 export function reportServerError(err: unknown, route?: string): void {
   try {
-    const cdpKey = process.env.CDP_PROXY_KEY;
+    const cdpKey = (process.env.VINIAPP_API_KEY || process.env.CDP_PROXY_KEY);
     const backendUrl = process.env.VINIAPP_BACKEND;
     if (!cdpKey || !backendUrl) return;
 
